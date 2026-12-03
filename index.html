@@ -156,7 +156,7 @@ function login(){
     const email=$('#adminEmail').value.trim().toLowerCase(),msg=$('#lm');
     if(email!=='4834coop@gmail.com'){msg.textContent='This email is not authorised to edit the wishlist.';return}
     msg.style.color='var(--mut)';msg.textContent='Sending secure sign-in link…';
-    const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin}});
+    const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:'https://nicoles-christmas-wishlist.vercel.app/'}});
     if(error){msg.style.color='var(--red)';msg.textContent=error.message;return}
     msg.textContent='Check your inbox and open the sign-in link on this device. This window can stay open.';
   };
